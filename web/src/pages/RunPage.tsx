@@ -57,7 +57,9 @@ export function RunPage({ runId }: { runId: string }) {
             <Pair name="Verdict">{run.verdict ?? "none yet"}</Pair>
             {run.error_code && <Pair name="Error code">{run.error_code}</Pair>}
             <Pair name="Scenario">
-              {run.scenario.id} v{run.scenario.version}
+              <a href={`#/scenarios/${run.scenario.id}/${run.scenario.version}`}>
+                {run.scenario.id} v{run.scenario.version}
+              </a>
             </Pair>
             <Pair name="Agent">
               {run.agent.id} v{run.agent.version}

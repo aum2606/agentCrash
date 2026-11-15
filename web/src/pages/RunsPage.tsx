@@ -120,6 +120,9 @@ export function RunsPage() {
                 ))}
               </select>
             </Field>
+            <p>
+              <a href={`#/scenarios/${scenario.replace("@", "/")}`}>Details of the selected scenario</a>
+            </p>
             <Field label="Agent">
               <select value={agent} onChange={(e) => setAgentKey(e.target.value)}>
                 {agentOptions.map((a) => (

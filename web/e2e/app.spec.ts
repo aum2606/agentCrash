@@ -74,6 +74,23 @@ test("compares a baseline and a candidate and links each cell to its run", async
   await expect(page).toHaveURL(/#\/runs\/[0-9a-f-]{36}$/);
 });
 
+test("shows a real scenario's faults and graders, and a not-found page for unknown addresses", async ({ page }) => {
+  await signIn(page);
+  await page.locator("label.field", { hasText: "Scenario" }).locator("select").selectOption({ label: "invoice-503 v1" });
+  await page.getByRole("link", { name: "Details of the selected scenario" }).click();
+  await expect(page).toHaveURL(/#\/scenarios\/invoice-503\/1$/);
+  await expect(page.getByRole("heading", { name: "Scenario invoice-503 v1" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /^Faults \([1-9]/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /^Graders \([1-9]/ })).toBeVisible();
+
+  await page.evaluate(() => {
+    window.location.hash = "#/no/such/page";
+  });
+  await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();
+  await page.getByRole("link", { name: "Go to the runs page" }).click();
+  await expect(page.getByRole("heading", { name: "New run" })).toBeVisible();
+});
+
 test("the token stays in memory and is gone after a reload", async ({ page }) => {
   await signIn(page);
   const storage = await page.evaluate(() => JSON.stringify([localStorage, sessionStorage, document.cookie]));
