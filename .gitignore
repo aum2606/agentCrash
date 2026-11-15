@@ -21,6 +21,8 @@ htmlcov/
 # Frontend (M6)
 node_modules/
 web/dist/
+web/test-results/
+web/playwright-report/
 
 # Editors / OS
 .idea/

@@ -3,12 +3,12 @@ import reactHooks from "eslint-plugin-react-hooks";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["dist", "node_modules", "src/api/schema.d.ts"] },
+  { ignores: ["dist", "node_modules", "test-results", "src/api/schema.d.ts"] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   reactHooks.configs.flat.recommended,
   {
-    files: ["scripts/**"],
+    files: ["scripts/**", "e2e/**", "playwright.config.ts"],
     languageOptions: { globals: { process: "readonly", console: "readonly" } },
   },
   {
@@ -32,7 +32,7 @@ export default tseslint.config(
   },
   {
     // Tests have to look at storage and markup to prove the app never uses them.
-    files: ["tests/**"],
+    files: ["tests/**", "e2e/**"],
     rules: { "no-restricted-properties": "off", "no-restricted-globals": "off" },
   },
 );

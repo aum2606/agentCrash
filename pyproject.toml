@@ -41,6 +41,8 @@ select = ["E", "F", "I", "B", "UP", "S", "SIM"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S101"]
+# The browser-test stack runs fixed argument lists (our own CLIs, taskkill) and polls loopback.
+"tests/e2e/stack.py" = ["S603", "S607", "S310"]
 
 [tool.mypy]
 strict = true

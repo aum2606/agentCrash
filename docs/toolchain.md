@@ -16,6 +16,7 @@ Support/version check date: **2026-11-09**. Host: Windows 11 (Docker Desktop, Li
 | Vite / Vitest / jsdom | 8 / 5 / 31 | **8.3.6 / 5.1.0 / 31.0.0** | `web/pnpm-lock.yaml` | newest releases (8.3.8, 31.0.1) were under 7 days old |
 | ESLint / typescript-eslint | 10 / 8 | **10.14.0 / 8.72.1** | `web/pnpm-lock.yaml` | |
 | openapi-typescript / openapi-fetch | 7 / 0.17 | **7.13.0 / 0.17.0** | `web/pnpm-lock.yaml` | generated `web/src/api/schema.d.ts`, drift-checked |
+| Playwright (`@playwright/test`) / Chromium | 1 | **1.65.0** / headless shell 158.0.8127.18 (v1254) | `web/pnpm-lock.yaml`; the browser is downloaded by `playwright install chromium` (not committed) | resolved 2026-11-15 under the 7-day rule; used only by `pnpm e2e` and the `web-e2e` CI job |
 | Playwright | n/a | not added yet | | M6 browser slice |
 | Docker Engine / Compose | n/a | 29.8.0 / 5.5.1 | host | n/a |
 

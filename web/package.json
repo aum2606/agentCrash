@@ -4,13 +4,16 @@
   "version": "0.0.0",
   "type": "module",
   "packageManager": "pnpm@10.33.2",
-  "engines": { "node": ">=24.13.0" },
+  "engines": {
+    "node": ">=24.13.0"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "e2e": "playwright test",
     "gen:api": "openapi-typescript ../schemas/openapi.json -o src/api/schema.d.ts",
     "gen:api:check": "node scripts/check-api.mjs"
   },
@@ -21,6 +24,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.0",
+    "@playwright/test": "^1.65.0",
     "@testing-library/dom": "^10.4.0",
     "@testing-library/react": "^16.3.3",
     "@types/node": "^24.0.0",
